@@ -42,7 +42,7 @@ flowchart LR
 
 ## Deployment
 
-Set `DATABASE_URL`, `SECRET_KEY`, `CORS_ORIGINS`, and `VITE_API_URL` in the target environment. The backend is compatible with Render and the Vite frontend is compatible with Vercel. No deployment is claimed by this repository.
+Set `DATABASE_URL`, `SECRET_KEY`, `CORS_ORIGINS`, and `VITE_API_URL` in the target environment. `render.yaml` provisions the Render API and PostgreSQL database. For Vercel, import the repository, set the project root to `frontend`, and set `VITE_API_URL` to the deployed Render API URL.
 
 ## Known limitations
 

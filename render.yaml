@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: beram-dispatchos-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: beram-dispatchos-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
+      - key: CANCELLATION_TIMEOUT_SECONDS
+        value: "120"
+      - key: SIMULATION_SPEED_KM_PER_TICK
+        value: "0.35"
+
+databases:
+  - name: beram-dispatchos-db
+    databaseName: dispatchos
+    user: dispatchos
